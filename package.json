@@ -1,0 +1,15 @@
+
+{
+  "name": "arena-online-domino",
+  "version": "1.1.0",
+  "description": "Arena Online - dominó multiplayer com chat e voz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

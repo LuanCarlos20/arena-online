@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="Arena Online - jogue dominó com seus amigos e converse por voz.">
+  <title>Arena Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">🎮 <span>ARENA <b>ONLINE</b></span></div>
+  <span id="connection" class="pill">Conectando...</span>
+</header>
+
+<main>
+  <section id="lobby" class="panel">
+
+    <div class="hero">
+      <p class="eyebrow">JOGUE COM QUEM VOCÊ QUISER</p>
+      <h1>Sua arena.<br><em>Seus amigos.</em></h1>
+      <p>Dominó online e conversa por voz — tudo no navegador.</p>
+    </div>
+
+    <div class="grid domino-grid">
+      <article class="game">
+        <div class="gameicon">🁫</div>
+        <h2>Dominó</h2>
+        <p>Distribua as pedras e jogue por turnos com seus amigos.</p>
+
+        <button onclick="createRoom('domino','public')">
+          Criar sala pública
+        </button>
+
+        <button class="secondary" onclick="createRoom('domino','private')">
+          Criar sala privada
+        </button>
+      </article>
+    </div>
+
+    <div class="join">
+      <div>
+        <h3>Entrar em uma sala</h3>
+        <p>Digite o código que seu amigo compartilhou.</p>
+      </div>
+
+      <input
+        id="roomCode"
+        placeholder="CÓDIGO DA SALA"
+        maxlength="6"
+      >
+
+      <button onclick="joinRoom()">Entrar</button>
+    </div>
+
+    <h3>Salas públicas</h3>
+
+    <div id="rooms" class="rooms">
+      <p class="muted">Procurando salas...</p>
+    </div>
+
+  </section>
+
+  <section id="game" class="panel hidden">
+
+    <div class="roomtop">
+      <div>
+        <p class="eyebrow">SALA <span id="codeLabel"></span></p>
+        <h2 id="gameTitle">🁫 Dominó online</h2>
+      </div>
+
+      <div class="roomactions">
+        <button class="secondary" onclick="copyInvite()">
+          Copiar convite
+        </button>
+
+        <button class="danger" onclick="leaveRoom()">
+          Sair
+        </button>
+      </div>
+    </div>
+
+    <div class="gamearea">
+
+      <div class="playarea" id="playarea"></div>
+
+      <aside>
+        <h3>Jogadores <span id="playerCount"></span></h3>
+        <div id="players"></div>
+
+        <hr>
+
+        <h3>Voz da sala</h3>
+        <p class="muted small">
+          Converse com todos que estiverem nesta sala.
+        </p>
+
+        <button id="voiceBtn" onclick="toggleVoice()">
+          🎙️ Ativar microfone
+        </button>
+
+        <p id="voiceStatus" class="muted small">
+          Microfone desligado
+        </p>
+
+        <hr>
+
+        <h3>Chat</h3>
+        <div id="chat"></div>
+
+        <div class="chatinput">
+          <input
+            id="chatText"
+            placeholder="Mensagem..."
+            maxlength="300"
+          >
+          <button onclick="sendChat()">Enviar</button>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">
+    ARENA ONLINE <span>•</span> Feito para jogar junto
+  </div>
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
